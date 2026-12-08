@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chá de Casa Nova da Lelê</title>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Libre+Baskerville&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --cor:#7D8F69; --clara:#EEF1E8; --fundo:#FAFAF6; --texto:#3E4636; }
+  body.serenity { --cor:#6E8CB5; --clara:#E9EFF7; --fundo:#F8FAFD; --texto:#33405A; }
+  body.lavanda  { --cor:#9C88B8; --clara:#F0EBF6; --fundo:#FBF9FD; --texto:#463C55; }
+  body.azul { --cor:#1E3A7B; --clara:#DCE7F7; --fundo:#FBFBF9; --texto:#1E2F5C; --titulo:'Great Vibes',cursive; --h1:64px; }
+  body.champanhe { --cor:#A8875A; --clara:#F3EBDD; --fundo:#FBF8F2; --texto:#4A3F30; }
+  body.dourado  { --cor:#B8945A; --clara:#F5EEE2; --fundo:#FCFAF6; --texto:#4D4031; }
+
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Lato',Arial,sans-serif; background:var(--fundo); color:var(--texto); }
+  header { text-align:center; padding:44px 20px 24px; }
+  .pre { letter-spacing:.25em; text-transform:uppercase; font-size:12px; color:var(--cor); margin:0 0 6px; }
+  h1 { font-family:var(--titulo,'Cormorant Garamond',serif); font-weight:400; font-size:var(--h1,44px); margin:0; line-height:1.1; color:var(--cor); }
+  .casa { width:56px; height:auto; color:var(--cor); margin-bottom:6px; }
+  .data { font-family:'Libre Baskerville',serif; font-size:15px; margin:6px 0 0; letter-spacing:.08em; }
+  .data:before, .data:after { content:''; display:inline-block; width:28px; height:1px; background:var(--cor); vertical-align:middle; margin:0 10px; }
+  .intro { font-family:'Libre Baskerville',serif; max-width:440px; margin:14px auto 0; font-size:15px; line-height:1.5; }
+  .contador { display:inline-block; margin-top:16px; padding:6px 14px; border-radius:20px; background:var(--clara); font-size:13px; }
+  main { max-width:560px; margin:0 auto; padding:0 16px 60px; }
+  h2 { font-family:var(--titulo,'Cormorant Garamond',serif); font-style:italic; font-weight:400; font-size:30px; color:var(--cor);
+       margin:32px 0 10px; border-bottom:1px solid var(--clara); padding-bottom:6px; }
+  .item { display:flex; align-items:center; justify-content:space-between; gap:12px; background:#fff;
+          border:1px solid var(--clara); border-radius:12px; padding:12px 14px; margin-bottom:8px; }
+  .nome { font-size:15px; }
+  .qtd { font-size:12px; opacity:.7; margin-top:2px; }
+  button { font-family:inherit; cursor:pointer; border:none; border-radius:20px; font-size:13px; font-weight:700; }
+  .btn { background:var(--cor); color:#fff; padding:9px 16px; white-space:nowrap; }
+  .item.ok { background:transparent; }
+  .item.ok .nome { text-decoration:line-through; opacity:.45; }
+  .tag { font-size:12px; color:var(--cor); white-space:nowrap; font-weight:700; }
+  .msg { text-align:center; padding:40px 0; opacity:.7; }
+  .fundo-modal { position:fixed; inset:0; background:rgba(0,0,0,.35); display:none; align-items:center; justify-content:center; padding:20px; }
+  .fundo-modal.aberto { display:flex; }
+  .modal { background:#fff; border-radius:16px; padding:26px 22px; max-width:380px; width:100%; text-align:center; }
+  .modal h3 { font-family:var(--titulo,'Cormorant Garamond',serif); font-weight:400; font-size:26px; margin:0 0 6px; color:var(--cor); }
+  .modal p { font-size:14px; line-height:1.5; margin:0 0 14px; }
+  .modal input { width:100%; padding:11px 12px; border:1px solid #ddd; border-radius:10px; font-size:15px; font-family:inherit; }
+  .dica { font-size:12px; opacity:.65; margin-top:6px; }
+  .acoes { display:flex; gap:10px; justify-content:center; margin-top:18px; }
+  .sec { background:var(--clara); color:var(--texto); padding:9px 16px; }
+  .obrigado { font-size:42px; }
+  .stepper { display:flex; align-items:center; justify-content:center; gap:16px; margin:4px 0 6px; }
+  .stepper .sec { width:40px; height:40px; padding:0; font-size:20px; }
+  .num { font-size:26px; font-weight:700; min-width:30px; color:var(--cor); }
+  .modal input { margin-top:14px; }
+</style>
+</head>
+<body class="azul">
+<header>
+  <svg class="casa" viewBox="0 0 64 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 26 L32 4 L60 26"/><path d="M12 20 V50"/><path d="M52 20 V50"/><path d="M46 10 V4 H51 V14"/><path d="M32 40 C24 34 24 28 28.5 27 C30.5 26.6 31.6 28 32 29 C32.4 28 33.5 26.6 35.5 27 C40 28 40 34 32 40 Z"/></svg>
+  <p class="pre">Chá de Casa Nova</p>
+  <h1>Lelê</h1>
+  <p class="data">09/01/2027</p>
+  <p class="intro">Escolha o presente e toque em <b>Vou dar</b>. Itens com mais de uma unidade podem ser divididos entre convidados. Quando um item completa, ele some da lista.</p>
+  <span class="contador" id="contador">Carregando a lista...</span>
+</header>
+<main id="lista"><p class="msg">Só um instante...</p></main>
+
+<div class="fundo-modal" id="modal">
+  <div class="modal" id="caixa"></div>
+</div>
+
+<script>
+  const API = 'https://script.google.com/macros/s/AKfycbxxJVTr08wb4P8IbzV49_IE3Ltn3Ck5JDrCP3BI2iea-IGm3osuoESvu25HYLiA5KIUoA/exec';
+  let presentes = [];
+  const api = {
+    lista: () => fetch(API + '?acao=lista&t=' + Date.now()).then(r => r.json()),
+    escolher: (linha, quantidade, nome) => fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ linha, quantidade, nome }) }).then(r => r.json())
+  };
+  const lista = document.getElementById('lista');
+  const modal = document.getElementById('modal');
+  const caixa = document.getElementById('caixa');
+
+  function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  function carregar() {
+    api.lista()
+      .then(d => { presentes = d.presentes || []; desenhar(); })
+      .catch(() => { lista.innerHTML = ''; lista.appendChild(el('p','msg','Não conseguimos carregar a lista. Atualize a página.')); });
+  }
+
+  function desenhar() {
+    lista.innerHTML = '';
+    const livres = presentes.filter(p => p.faltam > 0).length;
+    document.getElementById('contador').textContent = livres + (livres === 1 ? ' presente disponível' : ' presentes disponíveis');
+    if (livres === 0) { lista.appendChild(el('p','msg','Todos os presentes já foram escolhidos. Obrigado pelo carinho!')); return; }
+    // só aparece o que ainda está disponível; ambiente sem itens livres some
+    const disponiveis = presentes.filter(p => p.faltam > 0);
+    const ordem = [];
+    disponiveis.forEach(p => { if (!ordem.includes(p.ambiente)) ordem.push(p.ambiente); });
+    ordem.forEach(amb => {
+      lista.appendChild(el('h2', null, amb));
+      const doAmb = disponiveis.filter(p => p.ambiente === amb);
+      doAmb.forEach(p => {
+        const linha = el('div', 'item');
+        const txt = el('div');
+        txt.appendChild(el('div', 'nome', p.item));
+        if (p.total > 1) txt.appendChild(el('div', 'qtd', p.faltam === p.total ? 'Precisa de ' + p.total : 'Faltam ' + p.faltam + ' de ' + p.total));
+        linha.appendChild(txt);
+        const b = el('button', 'btn', 'Vou dar');
+        b.onclick = () => confirmar(p);
+        linha.appendChild(b);
+        lista.appendChild(linha);
+      });
+    });
+  }
+
+  function confirmar(p) {
+    caixa.innerHTML = '';
+    caixa.appendChild(el('h3', null, p.item));
+    let qtd = 1;
+    if (p.faltam > 1) {
+      caixa.appendChild(el('p', null, 'Quantas unidades você vai dar?'));
+      const st = el('div', 'stepper');
+      const menos = el('button', 'sec', '−'), num = el('span', 'num', '1'), mais = el('button', 'sec', '+');
+      menos.onclick = () => { if (qtd > 1) num.textContent = --qtd; };
+      mais.onclick = () => { if (qtd < p.faltam) num.textContent = ++qtd; };
+      st.append(menos, num, mais); caixa.appendChild(st);
+      caixa.appendChild(el('div', 'dica', 'Faltam ' + p.faltam + ' de ' + p.total + '.'));
+    } else {
+      caixa.appendChild(el('p', null, 'Confirma que você vai dar este presente? Depois de confirmado, ele some da lista pra todo mundo.'));
+    }
+    const inp = el('input'); inp.placeholder = 'Seu nome (opcional)'; inp.maxLength = 80;
+    caixa.appendChild(inp);
+    caixa.appendChild(el('div', 'dica', 'Só a Lelê vê o seu nome. Os outros convidados não.'));
+    const acoes = el('div', 'acoes');
+    const voltar = el('button', 'sec', 'Voltar'); voltar.onclick = fechar;
+    const ok = el('button', 'btn', 'Confirmar');
+    ok.onclick = () => {
+      ok.disabled = true; voltar.disabled = true; ok.textContent = 'Salvando...';
+      api.escolher(p.linha, qtd, inp.value)
+        .then(r => r.ok ? obrigado() : aviso(r.msg))
+        .catch(() => aviso('Algo deu errado. Tente de novo em instantes.'));
+    };
+    acoes.append(voltar, ok); caixa.appendChild(acoes);
+    modal.classList.add('aberto');
+  }
+
+  function obrigado() {
+    caixa.innerHTML = '';
+    caixa.appendChild(el('div', 'obrigado', '♡'));
+    caixa.appendChild(el('h3', null, 'Obrigado!'));
+    caixa.appendChild(el('p', null, 'Seu presente está reservado. A Lelê agradece o carinho!'));
+    const b = el('button', 'btn', 'Ver a lista'); b.onclick = fechar; caixa.appendChild(b);
+    carregar();
+  }
+
+  function aviso(msg) {
+    caixa.innerHTML = '';
+    caixa.appendChild(el('p', null, msg));
+    const b = el('button', 'btn', 'Ver a lista'); b.onclick = fechar; caixa.appendChild(b);
+    carregar();
+  }
+
+  function fechar() { modal.classList.remove('aberto'); }
+  carregar();
+</script>
+</body>
+</html>
